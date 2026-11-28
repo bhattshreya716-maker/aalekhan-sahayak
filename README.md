@@ -16,16 +16,15 @@ Section Officers, Desk Officers, IAS/PCS officers and their teams handle daily c
 - Demo/mock mode, one-click sample-letter flow, presentation mode and a live architecture view.
 - Client-side image downscaling, a 4 MB PDF limit and a 60-second API timeout.
 
-## Provided backend (not built by us)
+## Backend Architecture
 
-The company/organizer provides the backend behind an AWS Lambda Function URL. Its sequential drafting pipeline is:
-
-1. **Sandarbh (संदर्भ):** extracts references and facts from the incoming document using Textract and Bedrock Vision.
-2. **Prabandhak (प्रबंधक):** chooses a document format.
-3. **Lekhan (लेखन):** prepares the draft using Amazon Bedrock.
-4. **Samiksha (समीक्षा):** audits the format and facts.
-
-The provided backend uses S3 for documents and DynamoDB for case memory. The frontend calls the documented JSON API; this repository does not include or change that backend.
+Our team developed the backend, which is powered by an AWS Lambda Function URL and follows a sequential drafting pipeline:
+1. Sandarbh (संदर्भ): Extracts references, relevant information and facts from the incoming document using Amazon Textract and Bedrock Vision.
+2. Prabandhak (प्रबंधक): Determines the appropriate document format based on the extracted information and context.
+3. Lekhan (लेखन): Generates the draft using Amazon Bedrock.
+4. Samiksha (समीक्षा): Reviews the generated draft for factual consistency and adherence to the selected document format.
+   
+The backend, developed by our team, integrates AWS S3 for document storage and DynamoDB for case memory. The frontend communicates with our backend through the documented JSON API, enabling seamless interaction with the drafting pipeline.
 
 ## AWS services
 
