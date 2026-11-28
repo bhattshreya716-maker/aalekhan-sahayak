@@ -116,7 +116,10 @@ The frontend sends JSON-serialized request bodies with `Content-Type: text/plain
 
 ## Team
 
-**Team members:** [Add team name and member names]
+**Team members:** 
+Ayush Kaushik
+Shreya Bhatt
+Bhavya Grover
 
 ## License
 
